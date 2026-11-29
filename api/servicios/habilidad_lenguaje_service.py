@@ -1,32 +1,21 @@
 from sqlalchemy.orm import Session
 from api.models.habilidad_lenguaje import HabilidadLenguaje
-from api.schemas.habilidad_lenguaje import HabilidadLenguajeCreate
+from api.utils.api_profesor import verificar_recurso_existe  # ✅ Importante
 
-def obtener_habilidades_lenguajes(db: Session, usuario_id: int = None):
-    consulta = db.query(HabilidadLenguaje)
-    if usuario_id:
-        consulta = consulta.filter(HabilidadLenguaje.usuario_id == usuario_id)
-    return consulta.all()
-
-def agregar_habilidad_lenguaje(db: Session, dato: HabilidadLenguajeCreate):
-    existe = db.query(HabilidadLenguaje).filter(
-        HabilidadLenguaje.usuario_id == dato.usuario_id,
-        HabilidadLenguaje.lenguaje_id == dato.lenguaje_id
-    ).first()
-    if existe:
-        return None
-    nuevo = HabilidadLenguaje(usuario_id=dato.usuario_id, lenguaje_id=dato.lenguaje_id)
-    db.add(nuevo)
+def agregar_habilidad_lenguaje(db: Session, usuario_id: int, lenguaje_id: int, nivel: int):
+    
+    
+    existe = verificar_recurso_existe("lenguajes", lenguaje_id)
+    if not existe:
+        return {"error": f"El lenguaje con id {lenguaje_id} no existe en el catálogo"}, 400
+    
+    
+    nueva = HabilidadLenguaje(
+        usuario_id=usuario_id,
+        lenguaje_id=lenguaje_id,
+        nivel=nivel
+    )
+    db.add(nueva)
     db.commit()
-    return nuevo
-
-def quitar_habilidad_lenguaje(db: Session, usuario_id: int, lenguaje_id: int):
-    elemento = db.query(HabilidadLenguaje).filter(
-        HabilidadLenguaje.usuario_id == usuario_id,
-        HabilidadLenguaje.lenguaje_id == lenguaje_id
-    ).first()
-    if elemento:
-        db.delete(elemento)
-        db.commit()
-        return True
-    return False
+    db.refresh(nueva)
+    return nueva

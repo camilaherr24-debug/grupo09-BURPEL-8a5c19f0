@@ -1,15 +1,13 @@
 from flask import Blueprint, jsonify, request
-# Acá tu compañera te dice cómo importar el servicio
+
 
 tecnologias_bp = Blueprint("tecnologias", __name__, url_prefix="/api/tecnologias")
 
 @tecnologias_bp.route("/", methods=["GET"])
 def listar():
-    return jsonify({"mensaje": "Lista de tecnologías"}), 200
+    return jsonify({"mensaje": "lista de tecnologías"}), 200
 
-@tecnologias_bp.route("/", methods=["POST"])
-def crear():
-    payload = request.get_json(silent=True)
-    if not isinstance(payload, dict):
-        return jsonify({"error": "JSON inválido"}), 400
-    return jsonify({"mensaje": "Tecnología recibida", "datos": payload}), 201
+# Bloquear todos los demás métodos
+@tecnologias_bp.route("/", methods=["POST", "PUT", "DELETE"])
+def no_permitido():
+    return jsonify({"error": "No se permite modificar el catálogo de tecnologías"}), 405

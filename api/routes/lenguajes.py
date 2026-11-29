@@ -1,32 +1,32 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from api.db import get_db
-from api.schemas.lenguaje import Lenguaje, LenguajeCreate
-from api.services import lenguaje_service
+from api.schemas.lenguaje import Lenguaje
+from api.services.lenguaje_service import obtener_lenguajes, obtener_lenguaje_por_id
 
-router = APIRouter(prefix="/lenguajes", tags=["Lenguajes"])
+router = APIRouter(prefix="/lenguajes", tags=["lenguajes"])
 
+#  Solo se permite  (GET)
 @router.get("/", response_model=list[Lenguaje])
 def listar_lenguajes(db: Session = Depends(get_db)):
-    return lenguaje_service.obtener_lenguajes(db)
+    return obtener_lenguajes(db)
 
 @router.get("/{lenguaje_id}", response_model=Lenguaje)
 def obtener_lenguaje(lenguaje_id: int, db: Session = Depends(get_db)):
-    dato = lenguaje_service.obtener_lenguaje_por_id(db, lenguaje_id)
+    dato = obtener_lenguaje_por_id(db, lenguaje_id)
     if not dato:
         raise HTTPException(status_code=404, detail="Lenguaje no encontrado")
     return dato
 
-@router.post("/", response_model=Lenguaje, status_code=201)
-def crear_lenguaje(lenguaje: LenguajeCreate, db: Session = Depends(get_db)):
-    nuevo = lenguaje_service.crear_lenguaje(db, lenguaje)
-    if not nuevo:
-        raise HTTPException(status_code=400, detail="El lenguaje ya existe")
-    return nuevo
+#  Métodos bloqueados — Devuelven 405 Method Not Allowed
+@router.post("/", status_code=405)
+def crear_lenguaje_no_permitido():
+    raise HTTPException(status_code=405, detail="No se permite crear lenguajes. El catálogo es de solo lectura.")
 
-@router.delete("/{lenguaje_id}")
-def eliminar_lenguaje(lenguaje_id: int, db: Session = Depends(get_db)):
-    ok = lenguaje_service.eliminar_lenguaje(db, lenguaje_id)
-    if not ok:
-        raise HTTPException(status_code=404, detail="Lenguaje no encontrado")
-    return {"mensaje": "Lenguaje eliminado correctamente"}
+@router.put("/{lenguaje_id}", status_code=405)
+def modificar_lenguaje_no_permitido(lenguaje_id: int):
+    raise HTTPException(status_code=405, detail="No se permite modificar lenguajes. El catálogo es de solo lectura.")
+
+@router.delete("/{lenguaje_id}", status_code=405)
+def eliminar_lenguaje_no_permitido(lenguaje_id: int):
+    raise HTTPException(status_code=405, detail="No se permite eliminar lenguajes. El catálogo es de solo lectura.")

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proyecto",
+  "type": "object",
+  "properties": {
+    "nombre": { "type": "string", "minLength": 2, "maxLength": 150 },
+    "descripcion": { "type": "string", "maxLength": 500 },
+    "etapa": { "type": "string", "enum": ["idea", "planificacion", "en_desarrollo", "pruebas", "finalizado"] },
+    "fecha_creacion": { "type": "string", "format": "date-time" },
+    "fecha_actualizacion": { "type": "string", "format": "date-time" },
+    "usuario_id": { "type": "integer" },
+    "lenguajes": { "type": "array", "items": { "type": "integer" } },
+    "tecnologias": { "type": "array", "items": { "type": "integer" } },
+    "links": { "type": "array", "items": { "type": "string" } }
+  },
+  "required": ["nombre", "descripcion", "etapa", "usuario_id"],
+  "additionalProperties": false
+}
