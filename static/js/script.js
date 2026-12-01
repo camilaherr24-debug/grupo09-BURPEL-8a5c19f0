@@ -35,15 +35,15 @@ if (paginaActual.includes("lenguajes.html")) {
 // ------------------------------
 async function cargarTecnologias() {
   const contenedor = document.getElementById("lista-tecnologias");
-  
+
   try {
-    const respuesta = await fetch(`${API_URL}/tecnologias`);
-    
+    const respuesta = await fetch(`${API_URL}/catalogo/tecnologias`);
+
     if (!respuesta.ok) throw new Error("No se pudo conectar");
-    
+
     const datos = await respuesta.json();
     mostrarTecnologias(datos, contenedor);
-    
+
   } catch (error) {
     contenedor.innerHTML = `<p class="cargando">Error al cargar: ${error.message}</p>`;
     console.error("🔴 Error:", error);
@@ -55,15 +55,15 @@ async function cargarTecnologias() {
 // ------------------------------
 async function cargarLenguajes() {
   const contenedor = document.getElementById("lista-lenguajes");
-  
+
   try {
-    const respuesta = await fetch(`${API_URL}/lenguajes`);
-    
+    const respuesta = await fetch(`${API_URL}/catalogo/lenguajes`);
+
     if (!respuesta.ok) throw new Error("No se pudo conectar");
-    
+
     const datos = await respuesta.json();
     mostrarLenguajes(datos, contenedor);
-    
+
   } catch (error) {
     contenedor.innerHTML = `<p class="cargando">Error al cargar: ${error.message}</p>`;
     console.error("🔴 Error:", error);
@@ -75,6 +75,11 @@ async function cargarLenguajes() {
 // ------------------------------
 function mostrarTecnologias(lista, contenedor) {
   contenedor.innerHTML = "";
+
+  if (!Array.isArray(lista) || lista.length === 0) {
+    contenedor.innerHTML = `<p class="cargando">No hay tecnologías cargadas todavía.</p>`;
+    return;
+  }
   
   lista.forEach(item => {
     const tarjeta = document.createElement("div");
@@ -93,6 +98,11 @@ function mostrarTecnologias(lista, contenedor) {
 // ------------------------------
 function mostrarLenguajes(lista, contenedor) {
   contenedor.innerHTML = "";
+
+  if (!Array.isArray(lista) || lista.length === 0) {
+    contenedor.innerHTML = `<p class="cargando">No hay tecnologías cargadas todavía.</p>`;
+    return;
+  }
   
   lista.forEach(item => {
     const tarjeta = document.createElement("div");
