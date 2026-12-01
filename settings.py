@@ -15,6 +15,6 @@ BASE_DATOS = {
     "host": "127.0.0.1",
     "puerto": 3306,
     "usuario": "root",
-    "clave": "",
+    "clave": "danza1607",
     "nombre_base": "proyecto_informatico"
 }
