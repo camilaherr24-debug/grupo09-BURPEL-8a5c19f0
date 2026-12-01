@@ -47,7 +47,7 @@ def cambiar_password(datos, password_hash_actual=None):
         raise ValueError("La contraseña actual no es correcta")
 
     nueva_password_hash = hashear_password(datos_validados["password_nueva"])
-    # actualizar password_hash del usuario en la BD
+    # actualizar contraseña del usuario en la base de datos
     return {
         "mensaje": "Contraseña actualizada correctamente",
         "password_hash_preview": nueva_password_hash[:20] + "...",

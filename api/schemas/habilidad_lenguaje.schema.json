@@ -7,6 +7,6 @@
     "lenguaje_id": { "type": "integer" },
     "nivel": { "type": "string", "maxLength": 50 }
   },
-  "required": ["usuario_id", "lenguaje_id"],
+  "required": ["usuario_id", "lenguaje_id", "nivel"],
   "additionalProperties": false
 }
